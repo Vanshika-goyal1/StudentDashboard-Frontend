@@ -36,3 +36,35 @@
     transform: rotate(360deg);
   }
 }
+
+.student-card {
+  border: 1px solid #ccc;
+  padding: 20px;
+  margin: 15px;
+  width : 250px;
+  border-radius: 10px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.student-card h2 {
+  margin-top : 0;
+  color: #333;
+  font-size: 1.5em;
+}
+
+.student-card p {
+  color: #555;
+  margin: 5px 0;
+  font-size: 1em;
+}
+
+.student-card:hover {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.student-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}

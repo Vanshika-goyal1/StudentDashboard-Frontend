@@ -1,26 +1,27 @@
-// import logo from './logo.svg';
-
+import logo from './logo.svg';
 import './App.css';
-// import { SimpleComponent } from './Components/SimpleComponent';
-import Student from './Student';
-
-// function App() {
-//   return (
-//     <div className="App">
-//       <header className="App-header">
-//        <SimpleComponent authorName = {"Vanshika Goyal"}></SimpleComponent>
-//        <SimpleComponent authorName = {"Vamika"}></SimpleComponent>
-//        <SimpleComponent authorName = {"Vamika Goyal"}></SimpleComponent>
-//       </header>
-//     </div>
-//   );
-// }
+import Student from './Components/Student';
+import {useState} from 'react';
 
 function App() {
+  const [selectedStudent , setSelectedStudent] = useState(null);
+
   return (
-    <div>
+      <div>
       <h1>Student Dashboard</h1>
-      <Student></Student>
+      <div className="student-container">
+      <Student name="Aarav Sharma" gender="Male" standard="10" onClick = {() => setSelectedStudent("Aarav Sharma")}></Student>
+      <Student name="Ananya Singh" gender="Female" standard="9" onClick = {() => setSelectedStudent("Ananya Singh")}></Student>
+      <Student name="Rohan Verma" gender="Male" standard="11" onClick = {() => setSelectedStudent("Rohan Verma")}></Student>
+      <Student name="Sanya Gupta" gender="Female" standard="12" onClick = {() => setSelectedStudent("Sanya Gupta")}></Student>
+      </div>
+
+    {selectedStudent && (
+      <div className="student-details">
+        <h2>Student Details</h2>
+        <p>Name: {selectedStudent}</p>
+      </div>
+    )}
     </div>
   );
 }
